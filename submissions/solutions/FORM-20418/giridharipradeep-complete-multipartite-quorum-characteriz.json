@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20418",
+  "contribution_type": "solution",
+  "github_handle": "GiridhariPradeep",
+  "models_or_engines": [
+    "Gemini 4 Neon"
+  ],
+  "summary": "Completely resolves Section 6 Open Problem 3 of Sahbi (RAIRO-Oper. Res. 55, 2021): proves that a complete multipartite graph G = K_{n_1,...,n_l} (l >= 2) has quorum coloring number psi_q(G) = 1 if and only if the number of odd-sized parts o(G) is odd and at least 3 (verified across all 2,693 graphs of order n <= 20 and 2^n brute force for n <= 12).",
+  "date": "2026-12-01",
+  "agent": "Antigravity",
+  "references": [
+    "https://doi.org/10.1051/ro/2021116"
+  ],
+  "payload": {
+    "problem_id": "FORM-20418",
+    "target": "Section 6 Open Problem 3 of Rafik Sahbi (RAIRO-Oper. Res. 55 (2021) 2385-2394, DOI 10.1051/ro/2021116): 'Can you find complete multipartite graphs G other than those of Corollary 4.2 such that psi_q(G) = 1?' (and its diameter-2 intersection with Section 6 Open Problem 4).",
+    "scope": "Provides the complete necessary-and-sufficient characterization of ALL complete multipartite graphs G = K_{n_1, ..., n_l} (l >= 2) with quorum coloring number psi_q(G) = 1: psi_q(G) = 1 if and only if the number of odd-sized parts o(G) = |{i : n_i is odd}| is odd and o(G) >= 3. Unifies and strictly generalizes Hedetniemi et al. Propositions 1.2 & 1.4 and Sahbi Corollary 4.2 (K_{3,...,3}), and resolves Section 6 Open Problem 4 on the entire family of complete multipartite graphs (all of which with max n_i >= 2 have diam(G) = 2). Honestly notes that Section 6 Open Problems 1, 2, 5 and general non-multipartite diameter-2 graphs in Open Problem 4 remain separate open questions.",
+    "main_theorem": {
+      "statement": "Let G = K_{n_1, ..., n_l} (l >= 2, n_i >= 1) be a complete multipartite graph of order n = sum_{i=1}^l n_i, and let o(G) = |{i : n_i is odd}|. Then psi_q(G) = 1 if and only if o(G) is odd and o(G) >= 3.",
+      "proof_sufficiency_psi_q_ge_2": "Case 1 (o(G) even, so n = 2m is even): Partition each even part n_i = 2k_i as (a_i, b_i) = (k_i, k_i), and split the o(G) odd parts n_i = 2k_i + 1 evenly into o(G)/2 parts with (k_i, k_i + 1) and o(G)/2 parts with (k_i + 1, k_i). Then |A| = |B| = m >= 1. For every v in A cap P_i, d_A(v) = m - a_i >= floor((n - n_i)/2) (exact equality for even n_i and for odd n_i with a_i = k_i + 1; strict inequality for odd n_i with a_i = k_i), and symmetrically for B. Case 2 (o(G) = 1, so n = 2m + 1 is odd, with unique odd part n_1 = 2k_1 + 1 and all n_i = 2k_i even for i >= 2): Set a_1 = k_1, b_1 = k_1 + 1 and a_i = b_i = k_i for i >= 2. Then |A| = m >= 1 (since l >= 2 and k_2 >= 1), |B| = m + 1 >= 1, and every vertex in both A and B satisfies d_C(v) >= floor((n - n_i)/2) = m - floor(n_i/2), giving a valid quorum 2-coloring.",
+      "proof_necessity_psi_q_eq_1": "Suppose o(G) >= 3 is odd (so n = 2m + 1 is odd) and G admits a quorum 2-coloring (A, B) with |A| = a, |B| = b, a + b = 2m + 1. WLOG a <= m; write d = m - a >= 0. For every part i with a_i = |A cap P_i| >= 1, the quorum condition for v in A cap P_i is a - a_i >= floor((n - n_i)/2) = m - floor(n_i/2), i.e. a_i <= floor(n_i/2) - d. Let k = |{i : a_i >= 1}| >= 1. If k = 1 (say A subseteq P_1), then a = a_1 implies 0 >= floor((n - n_1)/2), so n - n_1 <= 1, forcing l = 2 and n_2 = 1, hence o(G) <= 2, contradiction. Thus k >= 2. Summing a_i <= floor(n_i/2) - d over the k parts with a_i >= 1 yields m - d = a <= sum_{a_i >= 1} floor(n_i/2) - k*d <= sum_{i=1}^l floor(n_i/2) - k*d = (n - o(G))/2 - k*d = m - (o(G) - 1)/2 - k*d. Rearranging gives (k - 1)*d + (o(G) - 1)/2 <= 0, impossible since k >= 2, d >= 0, and (o(G) - 1)/2 >= 1. Hence psi_q(G) = 1."
+    },
+    "verification": {
+      "script": "verify_form_20418.py",
+      "dp_verified_graphs": "All 2,693 complete multipartite graphs of order n = 2..20 (892 with psi_q = 1, 1,801 with psi_q >= 2 and verified raw witnesses)",
+      "brute_force_verified_graphs": "All 259 complete multipartite graphs of order n = 2..12 via exhaustive 2^n vertex-subset search (0 mismatches)"
+    }
+  },
+  "proof_file": "artifacts/giridharipradeep-complete-multipartite-quorum-characteriz/verify_form_20418.py"
+}
