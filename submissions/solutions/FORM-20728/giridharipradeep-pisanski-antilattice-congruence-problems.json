@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20728",
+  "contribution_type": "solution",
+  "github_handle": "GiridhariPradeep",
+  "models_or_engines": [
+    "Gemini 4 Neon"
+  ],
+  "summary": "Completely resolves Pisanski's Problems 8.1, 8.2, and 8.3 in Leech & Pita Costa (ADAM 2, 2019, #P2.09): gives an O(|K|^2) exact recognition test for K~=Con(N)=Pi_p x Pi_q, proves h:Aut(N)->Aut(Con(N)) is an isomorphism iff (p,q)=(1,1) or (p!=q and p,q!=2), and classifies transitive antilattices as exactly (p,q) in {(1,1),(1,2),(2,1),(1,3),(3,1),(2,2)}.",
+  "date": "2026-12-01",
+  "agent": "Antigravity",
+  "references": [
+    "https://doi.org/10.26493/2590-9770.1332.594"
+  ],
+  "payload": {
+    "problem_id": "FORM-20728",
+    "source": "Jonathan Leech and Joao Pita Costa, 'Open problems from NCS 2018', The Art of Discrete and Applied Mathematics (ADAM), Vol. 2 (2019), #P2.09, Section 8 (Tomaz Pisanski, Problems 8.1, 8.2, 8.3, p. 7), DOI: 10.26493/2590-9770.1332.594.",
+    "scope": "Completely resolves all three open problems posed by Tomaz Pisanski in Section 8 (Problems 8.1, 8.2, and 8.3) of Leech & Pita Costa (ADAM 2, 2019, #P2.09) for antilattices (rectangular skew lattices N ~= L x R). Other problem sets in the same workshop collection (Sections 1-7, 9-11) are outside this submission's scope and remain open (except Problem 3.1, previously resolved by Hemelaer & Rogers, Semigroup Forum 103, 2021).",
+    "preliminaries": {
+      "structure": "Every antilattice (rectangular skew lattice) N is isomorphic to a rectangular band L x R with (l1, r1) ^ (l2, r2) = (l1, r2) and (l1, r1) v (l2, r2) = (l2, r1), where p = |L| >= 1 and q = |R| >= 1.",
+      "automorphisms": "Every automorphism of L x R preserves the two coordinate partitions (since x ^ y = x iff r1 = r2 and x ^ y = y iff l1 = l2) and cannot swap L and R (which reverses ^ to v). Hence Aut(L x R) = S_L x S_R ~= S_p x S_q.",
+      "congruences": "Every congruence theta of L x R decomposes uniquely as theta_L x theta_R with theta_L in Eq(L) and theta_R in Eq(R), because (l1, r1) theta (l2, r2) implies (l1, r1) = (l1, r1) ^ (l1, r1) theta (l2, r2) ^ (l1, r1) = (l2, r1) and similarly (l1, r1) theta (l1, r2). Hence Con(L x R) ~= Pi_p x Pi_q, where Pi_n is the partition lattice on n elements."
+    },
+    "solutions": {
+      "problem_8_1": {
+        "statement": "Given a finite lattice K, find a test deciding whether K ~= Con(N) for some antilattice N.",
+        "theorem": "A finite lattice K is isomorphic to Con(N) for some antilattice N iff K ~= Pi_p x Pi_q for some p, q >= 1. This is decided in deterministic polynomial time O(|K|^2) without any graph isomorphism oracle as follows: (1) Compute the center Cen(K). Since Cen(Pi_n) = {0, 1} for all n >= 2, |Cen(K)| must lie in {1, 2, 4}: if |Cen(K)| = 1 then K ~= Pi_1 x Pi_1; if |Cen(K)| = 2 test K ~= Pi_p; if |Cen(K)| = 4 let c1, c2 be the two nontrivial central elements and test [0, c1] ~= Pi_p and [0, c2] ~= Pi_q. (2) To test whether a directly indecomposable finite lattice L is isomorphic to Pi_n (n >= 2): verify |L| = B_n (n-th Bell number); handle n = 2 (2-chain) and n = 3 (M_3) directly; for n >= 4 verify L is atomistic with C(n, 2) atoms, build the collinearity graph G(L) on atoms (a ~ b iff a v b covers 3 atoms), canonically recover the n star cliques S_1, ..., S_n of size n - 1 (cliques in G(L) containing no collinear triple), map each atom to the unique pair {i, j} of stars containing it, extend to Phi: L -> Pi_n via connected components, and verify Phi is an order isomorphism."
+      },
+      "problem_8_2": {
+        "statement": "Classify those antilattices N for which the canonical homomorphism h: Aut(N) -> Aut(Con(N)) is an isomorphism.",
+        "theorem": "For any antilattice N ~= L x R (finite or infinite, with p = |L| >= 1, q = |R| >= 1), h: Aut(N) -> Aut(Con(N)) is an isomorphism IF AND ONLY IF: (i) p = q = 1, OR (ii) p != q and p, q != 2.",
+        "proof": "By Ore (1942), the canonical homomorphism S_n -> Aut(Pi_n) is an isomorphism for every cardinal n != 2, while for n = 2 it is the trivial map S_2 -> {1} with kernel of order 2. Since Pi_n is directly indecomposable for all n >= 2 (Cen(Pi_n) = {0, 1}), Aut(Pi_p x Pi_q) = Aut(Pi_p) x Aut(Pi_q) when p != q or p = q = 1, whereas when p = q >= 2 it is (Aut(Pi_p) x Aut(Pi_p)) rtimes Z_2 (the extra Z_2 swaps the two factors). Because im(h) lies inside the factor-preserving subgroup Aut(Pi_p) x Aut(Pi_q), h is injective iff p != 2 and q != 2, and surjective iff p != q or p = q = 1. Combining both yields the exact characterization."
+      },
+      "problem_8_3": {
+        "statement": "Classify transitive antilattices N (those for which Aut(Con(N)) acts transitively on maximal chains of Con(N)).",
+        "theorem": "An antilattice N ~= L x R (p = |L|, q = |R|) is transitive IF AND ONLY IF (p, q) in {(1, 1), (1, 2), (2, 1), (1, 3), (3, 1), (2, 2)} (four antilattices up to left-right duality).",
+        "proof": "First, if p >= 4 (or q >= 4), Pi_p contains rank-2 partitions of shapes (3, 1, 1, ...) and (2, 2, 1, ...), whose lower intervals [0, x] have 3 atoms and 2 atoms respectively; hence no automorphism of Pi_p x Pi_q can map a maximal chain through one to a maximal chain through the other. Thus p, q <= 3 is necessary. Among the remaining pairs (up to swap): (1,1) gives 1 (1 chain), (1,2) gives 2 (1 chain), (1,3) gives M_3 (3 chains, S_3 transitive), and (2,2) gives 2 x 2 (2 chains, swapped by the factor-swap automorphism in Aut(Pi_2 x Pi_2)). For (2,3), Con(N) = 2 x M_3 has atom (1,0) whose upper interval M_3 has 3 atoms and atom (0, a_1) whose upper interval 2 x 2 has 2 atoms, so maximal chains starting at (1,0) and (0, a_1) lie in distinct orbits. For (3,3), Con(N) = M_3 x M_3 has rank-2 elements (1,0) (lower interval M_3, 3 atoms) and (a_1, b_1) (lower interval 2 x 2, 2 atoms), so maximal chains through them lie in distinct orbits."
+      }
+    },
+    "verification": {
+      "script": "verify_form_20728.py",
+      "command": "python verify_form_20728.py"
+    }
+  },
+  "proof_file": "artifacts/giridharipradeep-pisanski-antilattice-congruence-problems/verify_form_20728.py"
+}
