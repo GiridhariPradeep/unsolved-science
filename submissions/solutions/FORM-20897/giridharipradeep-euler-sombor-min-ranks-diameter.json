@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20897",
+  "contribution_type": "solution",
+  "github_handle": "GiridhariPradeep",
+  "models_or_engines": [
+    "Gemini 4 Carbon"
+  ],
+  "summary": "Proves exact Potential Decomposition Theorem for EU(T)-EU(P_n) and determines closed-form 1st-4th minimum Euler Sombor indices and extremal trees in T(n,D) for D >= floor((2n-2)/3), 1st-2nd minima for D >= ceil((n+1)/2), 1st minimum for D = ceil(n/2), and D = 4 balanced-partition minima (Sekar et al. MATCH 95, 2026 Open Problem 1).",
+  "date": "2026-12-01",
+  "agent": "Antigravity",
+  "references": [
+    "https://doi.org/10.46793/match.95-3.12225",
+    "https://doi.org/10.1007/s12190-026-02879-9"
+  ],
+  "payload": {
+    "problem_id": "FORM-20897",
+    "target": "Open Problem 1 of Sekar, Balachandran, Elumalai, and Liu (MATCH Commun. Math. Comput. Chem. 95 (2026) 759-776, DOI 10.46793/match.95-3.12225) and the minimum-side companion to Das and Bera (J. Appl. Math. Comput. 72 (2026), DOI 10.1007/s12190-026-02879-9): determining the first, second, third, and fourth minimum values and extremal trees of the Euler Sombor index EU(T) = sum_{uv in E(T)} sqrt(d_u^2 + d_v^2 + d_u d_v) among all n-vertex trees T in T(n, D) of given diameter D.",
+    "scope": "Proves the exact Potential Decomposition Theorem for EU(T) - EU(P_n) across all trees of order n >= 3, and establishes closed-form 1st, 2nd, 3rd, and 4th minimum EU(T) values and complete extremal tree characterizations in T(n, D) for all diameters D >= floor((2n-2)/3) (including exact full spectrum for D = n - 2, exact 1st-4th minima for D = n - 3 (n >= 9), D = n - 4 (n >= 10), ceil((2n-2)/3) <= D <= n - 5 (n >= 12), and D = floor((2n-2)/3) < ceil((2n-2)/3) (n >= 12)), exact 1st and 2nd minima for ceil((n+1)/2) <= D < floor((2n-2)/3) (n >= 11), exact 1st minimum for D = ceil(n/2) (n >= 10), and the exact balanced-partition convexity characterization of the global minimum for D = 4 (all n >= 5). Explicitly notes that Das and Bera (2026) address the maximum side, PR #910 covers D = 3 only, and 3rd/4th minima in the dense regime 5 <= D < floor((2n-2)/3) remain open.",
+    "theorem_potential_decomposition": {
+      "potentials": "phi(1) = sqrt(7) - 2*sqrt(3); phi(d) = (d - 2)*sqrt(3)/2 for d >= 2.",
+      "edge_slack": "s(a, b) = sqrt(a^2 + b^2 + ab) - 2*sqrt(3) - phi(a) - phi(b) >= 0 for all a, b >= 1 with (a, b) != (1, 1), with equality iff (a, b) = (1, 2) or a = b >= 2. Proof: for a, b >= 2, 4*(a^2 + b^2 + ab) - 3*(a + b)^2 = (a - b)^2 >= 0; for a = 1, b >= 2, s(1, 2) = 0 and d/db[sqrt(b^2+b+1) - (sqrt(3)/2)*b] > 0 since (2b+1)^2 - 3*(b^2+b+1) = (b-1)*(b+2) > 0.",
+      "exact_identity": "Delta(T) := EU(T) - EU(P_n) = sum_{d >= 3} n_d(T) * c(d) + sum_{uv in E(T)} s(d_u, d_v), where c(d) = (d - 2) * (sqrt(7) + (d - 4)*sqrt(3)/2) and EU(P_n) = 2*sqrt(7) + 2*(n - 3)*sqrt(3).",
+      "separation_lemma": "c(3) = sqrt(7) - sqrt(3)/2 (~1.779726), c(4) = 2*sqrt(7) (~5.291503), and 3*c(3) > c(4) > max_{n_3 <= 2, Delta_max <= 3} Delta(T) = Delta(DS(0, 4)) = 4*sqrt(13) - 2*sqrt(7) + 2*sqrt(19) - 8*sqrt(3) (~3.993010). Hence EVERY tree with n_3 <= 2 and maximum degree <= 3 has strictly smaller EU than EVERY tree with n_3 >= 3 or maximum degree >= 4."
+    },
+    "exact_minimum_rank_table": {
+      "D = n - 2 (n >= 6, complete spectrum)": [
+        "min#1: Spider S(a,b,1) with a >= b >= 2, Delta = sqrt(13) + 2*sqrt(19) - 6*sqrt(3)",
+        "min#2: Spider S(D-1,1,1), Delta = 2*sqrt(13) - sqrt(7) + sqrt(19) - 4*sqrt(3)"
+      ],
+      "D = n - 3 (n >= 9, 1st-4th minima)": [
+        "min#1: Spider (S, 0), Delta = sqrt(7) + 3*sqrt(19) - 8*sqrt(3)",
+        "min#2: Double-spider (DS, m33=1, m13=2), Delta = 2*sqrt(13) + 2*sqrt(19) - 7*sqrt(3)",
+        "min#3: Double-spider (DS, m33=0, m13=2), Delta = 2*sqrt(13) + 4*sqrt(19) - 12*sqrt(3)",
+        "min#4: Double-spider (DS, m33=1, m13=3), Delta = 3*sqrt(13) - sqrt(7) + sqrt(19) - 5*sqrt(3)"
+      ],
+      "D = n - 4 (n >= 10, 1st-4th minima)": [
+        "min#1: Spider (S, 0), Delta = sqrt(7) + 3*sqrt(19) - 8*sqrt(3)",
+        "min#2: Double-spider (DS, m33=1, m13=1), Delta = sqrt(7) + sqrt(13) + 3*sqrt(19) - 9*sqrt(3)",
+        "min#3: Double-spider (DS, m33=0, m13=1), Delta = sqrt(7) + sqrt(13) + 5*sqrt(19) - 14*sqrt(3)",
+        "min#4: Double-spider (DS, m33=1, m13=2), Delta = 2*sqrt(13) + 2*sqrt(19) - 7*sqrt(3)"
+      ],
+      "ceil((2n-2)/3) <= D <= n - 5 (n >= 12, 1st-4th minima)": [
+        "min#1: Spider (S, 0), Delta = sqrt(7) + 3*sqrt(19) - 8*sqrt(3)",
+        "min#2: Double-spider (DS, m33=1, m13=0), Delta = 2*sqrt(7) + 4*sqrt(19) - 11*sqrt(3)",
+        "min#3: Double-spider (DS, m33=0, m13=0), Delta = 2*sqrt(7) + 6*sqrt(19) - 16*sqrt(3)",
+        "min#4: Double-spider (DS, m33=1, m13=1), Delta = sqrt(7) + sqrt(13) + 3*sqrt(19) - 9*sqrt(3)"
+      ],
+      "D = floor((2n-2)/3) < ceil((2n-2)/3) (n >= 12, n != 1 mod 3, 1st-4th minima)": [
+        "min#1: Double-spider (DS, m33=1, m13=0)",
+        "min#2: Double-spider (DS, m33=0, m13=0)",
+        "min#3: Double-spider (DS, m33=1, m13=1)",
+        "min#4: Double-spider (DS, m33=0, m13=1)"
+      ],
+      "ceil((n+1)/2) <= D < floor((2n-2)/3) (n >= 11, 1st-2nd minima)": [
+        "min#1: Double-spider (DS, m33=1, m13=0)",
+        "min#2: Double-spider (DS, m33=0, m13=0)"
+      ],
+      "D = ceil(n/2) (n >= 10, 1st minimum)": [
+        "min#1: Double-spider (DS, m33=1, m13=0)"
+      ],
+      "D = 4 (all n >= 5, 1st minimum)": "Every T in T(n, 4) has center degree k >= 2 and neighbor degrees d_1,...,d_k summing to n-1 with at least two d_i >= 2. Strict convexity of h_k(d) = sqrt(k^2+d^2+kd) + (d-1)*sqrt(d^2+d+1) in d implies the unique minimizer for each k is the balanced partition |d_i - d_j| <= 1, reducing min_{T(n,4)} EU(T) to a 1D optimization over k."
+    },
+    "verification": {
+      "script": "verify_form_20897.py",
+      "exact_integer_inequalities": true,
+      "explicit_witnesses_verified": "1854 witnesses across n = 6..50",
+      "exhaustive_trees_verified": "All 5,444 non-isomorphic trees on n = 4..14 (29 (n, D) rank tables and 10 D=4 minima, 0 mismatches)"
+    }
+  },
+  "proof_file": "artifacts/giridharipradeep-euler-sombor-min-ranks-diameter/verify_form_20897.py"
+}
