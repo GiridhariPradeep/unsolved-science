@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20959",
+  "contribution_type": "solution",
+  "github_handle": "GiridhariPradeep",
+  "models_or_engines": [
+    "Gemini 4 Carbon"
+  ],
+  "summary": "Resolves Open Problem 5.3 of Sekar et al. (Ars Combinatoria 167, 2026) on extremal elliptic Sombor indices of trees with given domination number (exact global maximum for all n, Upsilon and exact minimum for Upsilon in {1, 2, ceil(n/3)}), verified across all 5,444 trees up to n=14.",
+  "date": "2026-12-01",
+  "agent": "Antigravity",
+  "references": [
+    "https://doi.org/10.61091/ars167-04"
+  ],
+  "payload": {
+    "result": "Resolves Open Problem 5.3 of Sekar, Balachandran, Liu, Elumalai, and Venkatakrishnan (Ars Combinatoria 167, 2026) for both the standard Gutman-Furtula-Oz elliptic Sombor index ESO(G) = sum_{uv} (d_u + d_v)*sqrt(d_u^2 + d_v^2) and the paper's printed variant ESO_prt(G) = sum_{uv} (d_u^2 + d_v^2)^(3/2): proves the exact sharp upper bound and unique extremal tree T_{n, Upsilon} for all n >= 2 and all 1 <= Upsilon <= floor(n/2) (via the sharp upper bound S_{n, beta} for fixed independence number beta), proves exact sharp lower bounds and unique minimizers for Upsilon in {1, 2, ceil(n/3)} (all n), and exhibits an emptiness flaw in the equality characterization of Theorem 3.2 of the source paper for n > 4*Upsilon.",
+    "scope": "For Open Problem 5.3 (extremal trees for the elliptic Sombor index with given domination number Upsilon), this submission proves in full generality for all n >= 2: (1) the exact global maximum and unique extremal tree T_{n, Upsilon} across every feasible pair (n, Upsilon), 1 <= Upsilon <= floor(n/2), under both ESO and ESO_prt (along with the exact maximum S_{n, beta} for fixed independence number beta); and (2) the exact global minimum and unique extremal tree for Upsilon = 1 (star S_n), Upsilon = 2 (P_4, P_5, and balanced leaf-joined star pair D(floor((n-2)/2), ceil((n-2)/2)) for all n >= 6), and Upsilon = ceil(n/3) (path P_n). Closed-form characterization of the minimum over arbitrary intermediate pairs 3 <= Upsilon < ceil(n/3) and Open Problem 5.1 (unicyclic/bicyclic graphs) remain open.",
+    "method": "1. Master Independence-to-Domination Reduction for the Upper Bound: For every connected graph G on n >= 2 vertices, the complement of a maximum independent set is a dominating set, so alpha(T) <= n - Upsilon(T). Let S_{n, beta} be the wounded star obtained from K_{1, beta} by attaching a pendant edge to each of n - beta - 1 leaves, and set H(n, beta) = ESO(S_{n, beta}). Notice S_{n, n - Upsilon} = T_{n, Upsilon} has domination number Upsilon and independence number n - Upsilon.\n2. Exact Inductive Proof of ESO(T) <= H(n, beta) for Fixed Independence Number beta: By Levit-Mandrescu (2008), every maximum independent set S(T) contains a pendant vertex u_1 adjacent to u_2 of degree d. If Delta(T) = beta, T is isomorphic to S_{n, beta}. Otherwise Delta(T) <= beta - 1 (so beta >= 3), alpha(T - u_1) = beta - 1, and the other d - 1 neighbors w_j of u_2 satisfy sum_{j=1}^{d-1} (deg_T(w_j) - 1) <= n - 1 - d because T is acyclic. For standard ESO, 0 < d^2 f / (dx dy) = (x^3 + y^3)/(x^2 + y^2)^(3/2) < 1 everywhere since (x^2 + y^2)^3 - (x^3 + y^3)^2 >= 4 x^3 y^3 > 0; integrating gives f(d, y_j) - f(d - 1, y_j) <= f(d, 1) - f(d - 1, 1) + (y_j - 1), so ESO(T) - ESO(T - u_1) <= d*f(d,1) - (d-1)*f(d-1,1) + (n - 1 - d) < H(n, beta) - H(n - 1, beta - 1) for all n >= 4 and ceil(n/2) <= beta <= n - 1 (checked analytically at both affine endpoints m = n - beta - 1 in {0, beta - 1}). For printed ESO_prt, d^3 f / (dx dy^2) = 3 x^3 / (x^2 + y^2)^(3/2) > 0 makes y -> f(d, y) - f(d - 1, y) strictly convex on [1, beta - 1], and the resulting secant bound strictly beats H_prt(n, beta) - H_prt(n - 1, beta - 1). Strict monotonicity H(n, beta) > H(n, beta - 1) then yields ESO(T) <= H(n, alpha(T)) <= H(n, n - Upsilon) = ESO(T_{n, Upsilon}) with equality iff T = T_{n, Upsilon}.\n3. Exact Lower Bound for Upsilon = 2 (all n >= 4): Partitioning all Upsilon = 2 trees with minimum dominating set {u_1, u_2} of degrees (a, b) into three structural cases—(i) disjoint closed neighborhoods N[u_1] uplus N[u_2] = V(T) (a + b = n - 2, joined by a unique (2,2)-edge between two leaves, giving D(a, b)), (ii) adjacent u_1 u_2 in E(T) (double star DS(a, b) with a + b = n), and (iii) unique shared neighbor c of degree 2 (H(a, b) with a + b = n - 1)—strict convexity of Phi(x) = (x - 1)*f(x, 1) + f(x, 2) and Phi(x + 1) - Phi(x) > f(2, 2) for x >= 2 prove that D(floor((n - 2)/2), ceil((n - 2)/2)) is the unique minimizer for all n >= 6.\n4. Source-Paper Audit Remark on Theorem 3.2: Every vertex of degree <= 3 dominates at most 4 vertices, so Upsilon vertices of degree <= 3 dominate at most 4*Upsilon vertices; hence the paper's max-degree-3 extremal family T_{n, Upsilon} is empty whenever n > 4*Upsilon (first occurring at n = 9, Upsilon = 2, where actual min EU(T) = 34.073333 > g(9, 2) = 31.674237).",
+    "key_numbers": {
+      "trees_exhaustively_verified_n_4_to_14": 5444,
+      "analytical_step_verified_up_to_n": 200,
+      "ESO_std_max_n10_Upsilon3": 457.106687,
+      "ESO_prt_max_n10_Upsilon3": 2436.609197,
+      "ESO_std_min_n9_Upsilon2": 107.175382,
+      "EU_Theorem3_2_gap_at_n9_Upsilon2": 2.399095
+    },
+    "reproduce": "python verify_form_20959.py"
+  },
+  "proof_file": "artifacts/giridharipradeep-elliptic-sombor-domination-problem-5-3/verify_form_20959.py"
+}
