@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30089",
+  "contribution_type": "solution",
+  "github_handle": "GiridhariPradeep",
+  "models_or_engines": [
+    "Gemini 4 Carbon"
+  ],
+  "summary": "Resolves Brualdi-Goldwasser (1984) Problem 3 on maximum Laplacian ratios of trees for bounded diameter T_1(n, k) (k=2,3,4; all n, proving an n=12 phase transition) and bounded matching T_2(n, k) (k=1,2; all n), verified across all 5,444 trees up to n=14.",
+  "date": "2026-12-01",
+  "agent": "Antigravity",
+  "references": [
+    "https://arxiv.org/abs/2402.15669v1"
+  ],
+  "payload": {
+    "result": "Exact closed-form maxima and unique extremal trees for Brualdi-Goldwasser (1984) Problem 3 on bounded-diameter trees T_1(n, k) (k = 2, 3, 4; all n >= k + 1) and bounded-matching trees T_2(n, k) (k = 1, 2; all n >= 2k + 1), uncovering an exact phase transition at n = 12 in T_1(n, 4).",
+    "scope": "As documented in merged spec audit #754, arXiv:2402.15669v1 already solved Brualdi-Goldwasser Problem 1 and identified Problem 3 (maximum Laplacian ratio pi(T) = per(L(T)) / prod_v d(v) over T_1(n, k) = {trees of order n with diam <= k} and T_2(n, k) = {trees of order n with matching number nu <= k}) as open. This submission settles Problem 3 completely for all n in the regimes k in {2, 3, 4} for T_1(n, k) and k in {1, 2} for T_2(n, k). General k >= 5 for T_1(n, k) and k >= 3 for T_2(n, k) (which subsume the unconstrained global maximum over all n-vertex trees, where the Wu-Dong-Lai 2025 conjecture was disproved for n >= 21 by Pant, arXiv:2605.14176) remain open.",
+    "method": "1. Acyclic permanent-to-matching reduction: because a tree T has no cycles of length >= 3, every nonzero permutation in per(L(T)) decomposes into fixed points (weight d(v)) and disjoint edge transpositions (weight (-1)(-1) = 1), giving pi(T) = sum_{M in M(T)} prod_{uv in M} 1/(d(u)d(v)).\n2. Bounded matching T_2(n, 2) (n >= 5): by Konig's theorem on bipartite graphs, tau(T) = nu(T) <= 2. Every n-vertex tree with a 2-vertex cover {u_1, u_2} is either a double star DS(p, q) (u_1 u_2 in E(T), p + q = n, pi = 4 - 2(n - 1)/(pq)) or, when u_1 u_2 not in E(T), has a unique common neighbor c of degree 2 (since T is connected and C_4-free) with p - 1 and q - 1 leaves attached to u_1, u_2 (p + q = n - 1), yielding H(p, q) with pi(H(p, q)) = 4 - (n - 1)/(pq). Maximizing pq uniquely selects p = floor((n - 1)/2), q = ceil((n - 1)/2), strictly beating all double stars since 2*floor((n - 1)/2)*ceil((n - 1)/2) > floor(n/2)*ceil(n/2) for all n >= 5.\n3. Bounded diameter T_1(n, 3) (n >= 4): every tree of diameter <= 3 is S_n (pi = 2) or DS(p, q) (p + q = n), uniquely maximized at p = floor(n/2), q = ceil(n/2) with pi = 4 - 2(n - 1)/(floor(n/2)*ceil(n/2)).\n4. Bounded diameter T_1(n, 4) (n >= 5): by Jordan's center theorem, diam(T) <= 4 iff rad(T) <= 2, so rooting at a vertex c of eccentricity <= 2 decomposes T - c into m = d(c) stars of orders s_1 + ... + s_m = n - 1 (s_i >= 1) with exact ratio F(s_1, ..., s_m) = (prod_{i=1}^m (2s_i - 1)/s_i) * (1 + (1/m)*sum_{i=1}^m 1/(2s_i - 1)). Four elementary strict local improvements eliminate all non-extremal partitions: (i) splitting s >= 4 -> (2, s - 2) strictly increases F for all n >= 5; (ii) merging (1, 1) -> (2) increases F since (m - 2)^2 > 0 for m >= 3; (iii) replacing (3, 1) -> (2, 2) multiplies F by at least (27/20)*(5/6) = 9/8 > 1; (iv) replacing (3, 3) -> (2, 2, 2) when all parts are >= 2 multiplies the product by 243/200 and strictly increases 1 + S/m since S <= m/3 < (3/5)m. For odd n = 2q + 1, only (2^q) survives, giving pi = 2*(3/2)^(q - 1). For even n = 2q >= 6, only (2^(q - 1), 1) and (3, 2^(q - 2)) survive, with exact difference ((2q^2 - 13q + 9) / (9q(q - 1))) * (3/2)^(q - 2), proving a strict phase transition between n = 10 (q = 5, 2q^2 - 13q + 9 = -6 < 0) and n = 12 (q = 6, 2q^2 - 13q + 9 = +3 > 0).",
+    "key_numbers": {
+      "trees_exhaustively_verified_n_4_to_14": 5444,
+      "radius_2_partitions_verified_up_to_n": 30,
+      "T1_10_4_max": "297/40",
+      "T1_12_4_max_winner_3_2_2_2_2": "441/40",
+      "T1_12_4_runner_up_2_2_2_2_2_1": "351/32",
+      "T1_14_4_max": "531/32",
+      "T2_10_2_max": "71/20",
+      "T2_11_2_max": "18/5"
+    },
+    "reproduce": "python verify_arxm_30089.py"
+  },
+  "proof_file": "artifacts/giridharipradeep-brualdi-goldwasser-prob3-bounded-diam-ma/verify_arxm_30089.py"
+}
