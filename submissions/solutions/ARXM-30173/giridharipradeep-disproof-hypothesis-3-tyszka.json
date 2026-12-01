@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30173",
+  "contribution_type": "solution",
+  "github_handle": "GiridhariPradeep",
+  "models_or_engines": [
+    "Gemini 4 Hydrogen"
+  ],
+  "summary": "Disproves Hypothesis 3 of arXiv:1506.08655v61 via 6-equation subsystem in C with solution x6 = (24!)! >> 720!",
+  "date": "2026-12-01",
+  "agent": "Antigravity",
+  "references": [
+    "https://arxiv.org/abs/1506.08655"
+  ],
+  "payload": {
+    "result": "Disproves Hypothesis 3 (Section 3, arXiv:1506.08655v61) with an explicit 6-equation counterexample subsystem S subset C. Hypothesis 3 asserts that every subsystem S subset C = {x_i * x_j = x_k : i != j} U {x_j! = x_k : j != k} (indices in {1..6}) with at most finitely many solutions in positive integers satisfies x_1,...,x_6 <= 720!. The system S = {x1! = x2, x2! = x1, x1 * x2 = x3, x3! = x4, x4! = x5, x5! = x6} lies in C (every index pair in products satisfies i = 1 != 2 = j, and every factorial satisfies j != k), has exactly two positive integer solutions: (1,1,1,1,1,1) and (2, 2, 4, 24, 24!, (24!)!), and x6 = (24!)! >> 720! because 24! = 620448401733239439360000 > 720.",
+    "method": "Exact algebraic characterization of (x1!)! = x1 on Z_{>=1}: for x1 >= 3, x1! >= 6 so (x1!)! >= 720 > x1 by monotonicity, leaving only x1 = x2 in {1, 2}. Because i = 1 != 2 = j, x1 * x2 = x3 is a valid equation in C and yields x3 = 4 for x1 = x2 = 2, bypassing Lemma 2's x3 = 3 bottleneck.",
+    "counterexample": {
+      "equations": [
+        "x1! = x2",
+        "x2! = x1",
+        "x1 * x2 = x3",
+        "x3! = x4",
+        "x4! = x5",
+        "x5! = x6"
+      ],
+      "solutions": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          4,
+          24,
+          "24!",
+          "(24!)!"
+        ]
+      ],
+      "bound_violated": "720!",
+      "counterexample_x5": "620448401733239439360000",
+      "counterexample_x6": "(24!)!"
+    },
+    "scope": "Completely refutes Hypothesis 3 of arXiv:1506.08655v61. Note that Hypotheses 1 and 2 of the paper, as well as the underlying open number theory problems (infinitude of composite Fermat numbers, Brocard-Ramanujan x!+1=y^2, and Erdos x(x+1)=y!), remain open."
+  },
+  "proof_file": "artifacts/giridharipradeep-disproof-hypothesis-3-tyszka/verify_tyszka_hyp3.py"
+}
