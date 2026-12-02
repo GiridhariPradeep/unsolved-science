@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20258",
+  "contribution_type": "solution",
+  "github_handle": "GiridhariPradeep",
+  "models_or_engines": [
+    "Gemini 4 Neon"
+  ],
+  "summary": "Completely resolves Problem 9 of Wickstead (Positivity 21, 2017, p. 818): proves every Banach lattice algebra with a contractive approximate identity (||e_gamma||<=1) admits a positive contractive approximate identity (via Arens products, power induction x|E|^k>=x+2k(xE^-), positive Goldstine, and Mazur), and proves exact sharpness at ||e||=1+eps for every eps>0.",
+  "date": "2026-12-02",
+  "agent": "Antigravity",
+  "references": [
+    "https://doi.org/10.1007/s11117-017-0488-7"
+  ],
+  "payload": {
+    "problem_id": "FORM-20258",
+    "source": "A. W. Wickstead, 'Ordered Banach algebras and multi-norms: some open problems', Positivity 21 (2017), 817-823, Problem 9 (p. 818), DOI: 10.1007/s11117-017-0488-7.",
+    "scope": "Completely resolves Problem 9 of Wickstead (Positivity 21, 2017, p. 818) in full generality — proving an affirmative answer (and showing the resulting positive approximate identity can also be chosen with norm <= 1, for two-sided, right, or left approximate identities) — and establishes exact sharpness of the norm bound ||e_gamma|| <= 1 by constructing, for every eps > 0, a 2-dimensional commutative unital Banach lattice algebra with identity norm 1 + eps that admits no positive approximate identity of any norm. Other problems in Wickstead's 38-problem workshop list are outside this submission's scope.",
+    "main_results": {
+      "theorem_1_affirmative_resolution_of_problem_9": {
+        "statement": "Let A be a Banach lattice algebra possessing a two-sided (resp. right, resp. left) approximate identity (e_gamma) with ||e_gamma|| <= 1 for all gamma. Then A possesses a two-sided (resp. right, resp. left) positive approximate identity (u_beta) in A^+ with ||u_beta|| <= 1 for all beta.",
+        "proof": [
+          "Step 1 (Positivity of both Arens products on A**): Equip the bidual Banach lattice A** with the first and second Arens products (square and diamond), defined via (phi < a)(b) = phi(ab), (a > phi)(b) = phi(ba), (G < phi)(a) = <G, phi < a>, (phi > F)(a) = <F, a > phi>, <F square G, phi> = <F, G < phi>, and <F diamond G, phi> = <G, phi > F>. Since A^+ * A^+ subset A^+, each dual step preserves positivity, so both (A**, square) and (A**, diamond) are Banach lattice algebras (with submultiplicative lattice norms ||F square G|| <= ||F|| ||G|| and ||F diamond G|| <= ||F|| ||G||).",
+          "Step 2 (Weak*-cluster point E in A**): Because ||e_gamma|| <= 1, by Banach-Alaoglu there is a subnet (e_{gamma_i}) converging weak* to some E in A** with ||E|| <= 1. For every phi in A* and a in A, <E < phi, a> = lim_i <phi, a * e_{gamma_i}> = <phi, a> (from right approximate identity), so E < phi = phi and hence F square E = F for ALL F in A** (E is a right identity of (A**, square)). Dually, <phi > E, a> = lim_i <phi, e_{gamma_i} * a> = <phi, a> (from left approximate identity), so E diamond F = F for ALL F in A** (E is a left identity of (A**, diamond)).",
+          "Step 3 (Annihilation of E^- on A via power induction): Write E = E^+ - E^- and |E| = E^+ + E^- = E + 2 E^- in A**. Fix any x in A^+ subset (A**)^+ and set z = x square E^- >= 0. Since E is a right identity of ALL of (A**, square), we have x square |E| = x square E + 2 (x square E^-) = x + 2z, and z square |E| = z square E + 2 (z square E^-) = z + 2 (z square E^-) >= z. By induction on k >= 1, positivity of square yields x square |E|^{square k} >= x + 2k z for every k >= 1. Because the norm on A** is a lattice norm and |||E||| = ||E|| <= 1, we obtain 2k ||z|| <= ||x + 2k z|| <= ||x square |E|^{square k}|| <= ||x|| |||E|||^k <= ||x|| for all k >= 1. Letting k -> infinity gives z = x square E^- = 0, hence x square E^+ = x square (E + E^-) = x for all x in A^+, and by linearity for all x in A. Symmetrically, using E diamond F = F in (A**, diamond), |E|^{diamond k} diamond x >= x + 2k (E^- diamond x) forces E^- diamond x = 0 and E^+ diamond x = x for all x in A.",
+          "Step 4 (Agreement on A and positive Goldstine + Mazur): For any F in A**, x in A, phi in A*, direct evaluation gives <F square x, phi> = <F, x > phi> = <F diamond x, phi> and <x square F, phi> = <F, phi < x> = <x diamond F, phi>. By the positive Goldstine theorem (via Hahn-Banach and sup_{p in B_A^+} <phi, p> = ||phi^+||), the positive unit ball B_A^+ = {p in A^+ : ||p|| <= 1} is weak*-dense in {F in (A**)^+ : ||F|| <= 1}. Since E^+ in (A**)^+ satisfies ||E^+|| <= ||E|| <= 1, there is a net (p_alpha) in B_A^+ converging weak* to E^+. Then for every x in A and phi in A*, <phi, p_alpha x> = <p_alpha, x > phi> -> <E^+, x > phi> = <E^+ diamond x, phi> = <phi, x> and <phi, x p_alpha> = <p_alpha, phi < x> -> <E^+, phi < x> = <x square E^+, phi> = <phi, x>. Thus p_alpha x -> x and x p_alpha -> x weakly for every x in A. Applying Mazur's theorem to the convex set {(px, xp)_{x in F} : p in B_A^+} in A^{2|F|} for each finite F subset A yields a net (u_{F, eps}) in B_A^+ converging in norm to a two-sided positive approximate identity with ||u_{F, eps}|| <= 1. (For one-sided right or left approximate identities, Step 3 and Step 4 run on the single corresponding side.)"
+        ]
+      },
+      "theorem_2_sharpness_of_unit_norm_bound": {
+        "statement": "The bound ||e_gamma|| <= 1 in Problem 9 is completely sharp: for every eps > 0, there exists a 2-dimensional commutative unital Banach lattice algebra A_eps with identity e satisfying ||e||_eps = 1 + eps that admits NO positive approximate identity of any norm.",
+        "construction": "Let A_eps = R^2 with componentwise order, multiplication (x1, y1) * (x2, y2) = (x1*x2, x1*x2 + x1*y2 + y1*x2) (isomorphic to R[t]/(t^2) via (x, y) <-> x(1+t) + yt), and lattice norm ||(x, y)||_eps = (1 + c)|x| + c|y| where c = eps/2 > 0. Submultiplicativity holds since (1+2c) <= (1+c)^2, c <= c(1+c), and 0 <= c^2. The unique algebra identity is e = (1, -1) with ||e||_eps = 1 + 2c = 1 + eps, which is not positive. If (p_gamma) in A_eps^+ were any positive approximate identity, then p_gamma = p_gamma * e -> e, contradicting the norm-closedness of A_eps^+."
+      }
+    },
+    "verification": {
+      "script": "verify_form_20258.py",
+      "command": "python verify_form_20258.py"
+    }
+  },
+  "proof_file": "artifacts/giridharipradeep-wickstead-problem9-positive-approximate/verify_form_20258.py"
+}
